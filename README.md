@@ -6,8 +6,6 @@ Blueprint game edukasi Roblox tentang sejarah peradaban Islam pada masa Nabi Muh
 
 Halaman web: https://bukhariyulianto.github.io/Keys_of_Champions/
 
-Salinan pratinjau (privat): https://claude.ai/artifact/VBYQ3G3YfR2K2AeUa3ru2k
-
 ## Konsep
 
 Pemain menjadi pencari ilmu di museum. Mulai dari Gerbang Hijrah, mencari clue di Perpustakaan Peradaban Islam, masuk ke gerbang peristiwa, memecahkan teka-teki, lalu mengumpulkan Kunci Ilmu.
