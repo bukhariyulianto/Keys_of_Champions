@@ -1,12 +1,12 @@
-# Jejak Cahaya: Museum Para Sahabat Nabi
-
-**Keys of Champions** · [Buka halaman web](https://bukhariyulianto.github.io/Keys_of_Champions/) · [English](#english)
+# Museum Jejak Para Sahabat
 
 Blueprint game edukasi Roblox tentang sejarah peradaban Islam pada masa Nabi Muhammad SAW dan para sahabat, untuk Gen Z dan Gen Alpha.
 
 **Status:** draf rancangan. Halaman web interaktif sudah ada. Game Roblox dan script Luau belum dibuat.
 
-Halaman web: https://bukhariyulianto.github.io/Keys_of_Champions/
+Halaman web: https://bukhariyulianto.github.io/MUJESANA/
+
+Salinan pratinjau (privat): https://claude.ai/artifact/VBYQ3G3YfR2K2AeUa3ru2k
 
 ## Konsep
 
@@ -54,9 +54,9 @@ assets/  (icon-192, icon-512, og-image, github-social-preview)
 README.md
 ```
 
-1. Unggah semua berkas ke akar repo `Keys_of_Champions`, pertahankan folder `assets`.
+1. Unggah semua berkas ke akar repo `MUJESANA`, pertahankan folder `assets`.
 2. Buka Settings, lalu Pages, pilih branch `main` dan folder `/ (root)`.
-3. Alamat: https://bukhariyulianto.github.io/Keys_of_Champions/
+3. Alamat: https://bukhariyulianto.github.io/MUJESANA/
 
 ## Event Spesial dan Soundtrack
 
@@ -137,15 +137,3 @@ README.md
 - [ ] Teka-teki, tanggal, dan lokasi peta oleh ustaz atau ahli sirah
 
 Materi muamalah bersifat edukasi sejarah, bukan fatwa.
-
-## English
-
-**Keys of Champions** is a design blueprint for an educational Roblox game about Islamic civilisation in the time of Prophet Muhammad ﷺ and his companions, made for Gen Z and Gen Alpha.
-
-**Status:** draft. An interactive web page is available (mostly in Indonesian). The Roblox game and Luau scripts have not been built yet.
-
-- Players explore a museum, find clues in a library, solve puzzles and collect Keys of Knowledge.
-- 22 gates are planned; phase 1 covers the lobby, library, Badr gate and a small market.
-- Designed for 2–4 player co-op, 5–8 minutes per gate.
-- No statues; the Prophet ﷺ and the companions are never depicted, voiced or played.
-- Historical content has not yet been verified by a scholar.
