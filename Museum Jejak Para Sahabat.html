@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Museum Jejak Para Sahabat</title>
+<meta name="claude:search" content="Blueprint museum interaktif untuk game Roblox: denah bergerbang, teka-teki clue, contoh suara, dan peta timeline animasi sejarah perjuangan para sahabat Nabi serta ekonomi Islam (dinar, dirham, dagang, larangan riba) dan alat komunikasi, untuk rancangan game edukasi. Pengguna memutar momen, melihat rute di peta, menjawab soal benar atau salah, dan membuka referensi.">
+<style>
+:root{--bg:#f3ead8;--fg:#2b2418;--card:#fffaf0;--mut:#76684f;--sea:#a9cdd3;--land:#e8d8ae;--line:#b79c68;--ac:#a4461f;--ok:#2f6b45}
+@media(prefers-color-scheme:dark){:root{--bg:#141820;--fg:#eee6d4;--card:#1e2430;--mut:#a79c86;--sea:#1c3a47;--land:#4a4230;--line:#8a7650;--ac:#f0955f;--ok:#7fc99a}}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:12px}
+h1{font:700 22px Georgia,serif;margin:4px 0}h2{font:700 19px Georgia,serif;margin:2px 0}
+button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:40px}
+a{color:var(--ac)}p{margin:8px 0}.m{color:var(--mut);font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>Museum Jejak Para Sahabat</h1>
+<div class="m">Blueprint game Roblox. Peta bersifat skematis. Tokoh tidak digambarkan.</div>
+<style>
+svg{width:100%;height:auto;background:var(--sea);border-radius:14px;margin-top:8px;display:block}
+.land{fill:var(--land);stroke:var(--line);vector-effect:non-scaling-stroke}
+.water{fill:var(--sea);stroke:var(--line);vector-effect:non-scaling-stroke}
+.route{fill:none;stroke:var(--ac);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pulse{fill:none;stroke:var(--ac);vector-effect:non-scaling-stroke;stroke-width:2;animation:p 1.6s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes p{from{transform:scale(.4);opacity:1}to{transform:scale(2.4);opacity:0}}
+text{fill:var(--fg);font-family:system-ui;paint-order:stroke;stroke:var(--land);stroke-linejoin:round}
+.bar{display:flex;gap:6px;margin:8px 0;align-items:center}.bar button{flex:1}
+#mode button[aria-pressed=true]{background:var(--ac);color:var(--bg)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.chips button{flex:none;font-size:13px}
+.chips button[aria-current=true]{background:var(--ac);color:var(--bg)}
+</style>
+<div class="bar" id="view"><button data-v="0" aria-pressed="true">🏛 Museum</button><button data-v="1" aria-pressed="false">🗺 Peta &amp; Timeline</button></div>
+<style>#view button[aria-pressed=true]{background:var(--ac);color:var(--bg)}
+#plan{background:#1b1630}#plan text{fill:#fff3d6;stroke:none;text-anchor:middle;font-size:10px}
+#plan .z{fill:#ffffff0d;stroke:#d8b463;stroke-dasharray:4 4}#plan .g{cursor:pointer}
+#plan .g path{fill:#3b2d5e;stroke:#f2c14e;stroke-width:2}#plan .g.sel path{fill:#a4461f;stroke:#fff}#plan .g.ok path{fill:#2f6b45}
+#plan .h{fill:#f2c14e;font-weight:700;font-size:11px}
+#pc,.bp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px}
+#opts button{display:block;width:100%;text-align:left;margin:4px 0}.bp summary{font-weight:700;cursor:pointer}.bp li{margin:4px 0}
+#snd{display:flex;gap:6px;flex-wrap:wrap}</style>
+<div id="mus">
+<p><b>Museum Jejak Para Sahabat.</b> Ketuk gerbang, pecahkan teka-teki dengan clue perpustakaan, lalu kumpulkan kunci. <span id="keys"></span></p>
+<svg id="plan" viewBox="0 0 360 650" role="group" aria-label="Denah museum dengan gerbang peristiwa"></svg>
+<section id="pc" aria-live="polite"></section>
+<div class="bp"><b>Contoh suara</b> <span class="m">(sintesis, ketuk untuk dengar)</span><div id="snd"></div></div>
+<details class="bp"><summary>Arah visual dan suara (Gen Z &amp; Alpha)</summary><ul>
+<li>Low-poly bergaya, warna pasir dan biru malam, gerbang bercahaya emas, partikel debu, teks pendek.</li>
+<li>Tanpa patung, gambar, atau suara tokoh. Jejak ditunjukkan lewat peta, panji polos, prasasti, dan cahaya.</li>
+<li>Suara mengikuti tempat: angin gurun, pasar, halaman buku, rebana lembut saat berhasil. Volume musik bisa diatur terpisah dari efek.</li>
+<li>Ayat Al-Qur'an tidak dijadikan latar musik atau efek.</li></ul></details>
+<details class="bp"><summary>Gameplay loop</summary><ul>
+<li>Lobi Hijrah → Perpustakaan (cari 2 clue) → Gerbang → teka-teki di peta → Kunci Ilmu → buka sayap berikutnya.</li>
+<li>Sesi pendek 5–8 menit per gerbang; co-op 2–4 pemain, tiap pemain memegang clue berbeda.</li>
+<li>Salah jawab: tampilkan sumber dan coba kasus lain, tanpa hukuman berat.</li></ul></details>
+<details class="bp"><summary>Quest, dagang, dan event (dari sketsa Anda)</summary><ul>
+<li>Quest diambil lewat dialog dengan NPC warga anonim (bukan sahabat). Hadiah: koin game dan EXP.</li>
+<li>Contoh dagang: “Jual 5 keranjang kurma dengan harga dan kondisi yang jujur.” NPC bisa membeli dagangan pemain.</li>
+<li>Barang: kain/baju, makanan, rempah, karpet, perhiasan, hewan. Stand dan banner bisa dikustom.</li>
+<li>Transportasi diraih lewat quest, bukan gacha: keledai, kuda, unta. Gerobak saya sarankan diganti karena perlu dicek kelaziman pemakaiannya saat itu.</li>
+<li>Lelang terbuka, tanpa penawar palsu. Tidak ada riba atau undian.</li>
+<li>Zona pasar: lapak dagang, toko NPC, lelang, rumah warga, taman, Baitul Mal, masjid.</li>
+<li>Item mingguan, cerita tambahan tahunan, hiasan terbatas saat Idul Fitri dan Idul Adha.</li></ul></details>
+<details class="bp"><summary>Strategi dan kepemimpinan (pengganti quest tembak)</summary><ul>
+<li>“Headshot dengan panah” diganti <b>latihan memanah ke papan sasaran</b>. Tidak ada pemain atau NPC yang dibunuh.</li>
+<li>Peristiwa perang dimainkan sebagai teka-teki: menempatkan panji regu, mengatur bekal, menjaga posisi, bermusyawarah.</li>
+<li>Aturan dan larangan dalam perang disajikan sebagai kartu ilmu yang harus diverifikasi ustaz.</li></ul></details>
+<details class="bp"><summary>Teknis Roblox Studio</summary><ul>
+<li>Lobi museum satu Place; tiap gerbang memuat area peristiwa (folder + StreamingEnabled, atau Place terpisah).</li>
+<li>Sketsa “1000 m” dibuat sekitar 1000 studs dulu agar ringan di HP, lalu diuji.</li>
+<li>Kunci, koin, EXP, dan jawaban dihitung di server; data disimpan dengan session lock.</li>
+<li>Kontrol: thumbstick dan ketuk di HP/tablet; WASD, E, dan klik di PC.</li>
+<li>Tahap 1: lobi, perpustakaan, gerbang Badr, pasar kecil. Tahap 2: Uhud, Khandaq, Isra Mi'raj. Tahap 3: gerbang lain.</li></ul></details>
+</div>
+<div id="tl" hidden>
+<div class="bar" id="mode"><button data-m="0" aria-pressed="true">Perjuangan</button><button data-m="1" aria-pressed="false">Ekonomi &amp; Muamalah</button><button data-m="2" aria-pressed="false">Komunikasi</button></div>
+<svg id="map" viewBox="0 0 540 520" role="img" aria-label="Peta Jazirah Arab dan sekitarnya">
+<rect class="land" x="-100" y="-100" width="740" height="720"/>
+<path class="water" d="M-100 90L50 96 100 98 140 104 180 98 196 80 204 30 220 -5 225 -100 -100 -100Z"/>
+<path class="water" d="M150 122L164 130 180 155 188 170 205 200 230 240 250 260 265 284 280 312 312 364 330 400 350 440 366 466 384 488 366 494 348 468 330 450 300 424 284 400 266 360 248 340 238 300 222 262 200 222 180 185 162 160 142 128Z"/>
+<path class="water" d="M190 172L198 155 200 134 194 140 184 168Z"/>
+<path class="water" d="M462 118L480 124 500 160 525 190 560 200 640 200 640 250 560 240 540 232 525 212 505 215 500 196 488 170 475 145 458 128Z"/>
+<path class="water" d="M384 488L420 484 460 466 520 440 640 380 640 620 250 620 366 494Z"/>
+<g id="labels" style="font-size:11px;opacity:.65"><text x="90" y="200" stroke-width="3">MESIR</text><text x="360" y="260" stroke-width="3">JAZIRAH ARAB</text><text x="255" y="55" stroke-width="3">SYAM</text><text x="390" y="70" stroke-width="3">IRAK</text><text x="210" y="475" stroke-width="3">HABASYAH</text></g>
+<g id="layer"></g></svg>
+<div class="bar"><button id="prev">◀ Sebelum</button><button id="play">▶ Putar</button><button id="next">Lanjut ▶</button></div>
+<div class="chips" id="chips"></div>
+<style>
+#card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:8px}
+#quiz{border-top:1px dashed var(--line);margin-top:10px;padding-top:6px}#quiz button{margin-right:6px}
+#hasil{color:var(--ok);font-weight:600}
+footer{font-size:13px;color:var(--mut);margin-top:12px}
+</style>
+<section id="card"><div class="m" id="tahun"></div><h2 id="judul"></h2><p id="isi"></p><div class="m" id="catatan"></div>
+<p><b>Sumber:</b> <span id="sumber"></span></p>
+<div id="quiz"><p><b>Uji akal:</b> <span id="soal"></span></p><button data-a="1">Benar</button><button data-a="0">Salah</button><p id="hasil" aria-live="polite"></p></div></section>
+<style>#eko{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:8px}#eko input{font:inherit;width:100%;box-sizing:border-box;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);margin-bottom:6px}</style>
+<section id="eko" hidden><h2>Aturan untung di Pasar Madinah</h2>
+<p><b>Boleh:</b> jual beli atas dasar suka sama suka (<a href="https://quran.com/4/29" target="_blank" rel="noopener">QS 4:29</a>), barang dan harga jelas, cacat tidak disembunyikan.</p>
+<p><b>Dilarang:</b> riba (<a href="https://quran.com/2/275" target="_blank" rel="noopener">QS 2:275</a>, <a href="https://quran.com/2/278" target="_blank" rel="noopener">278–279</a>), termasuk tambahan yang disyaratkan atas pinjaman; menipu (Muslim 102); menimbun (Muslim 1605).</p>
+<p class="m">Nomor Muslim 102 dan 1605 belum saya cek ulang.</p>
+<h2>Simulasi bagi hasil (qirad)</h2>
+<label for="modal">Modal (dinar)</label><input id="modal" type="number" min="0" value="10">
+<label for="akhir">Nilai akhir usaha (dinar)</label><input id="akhir" type="number" min="0" value="16">
+<label for="porsi">Porsi laba pengelola (%)</label><input id="porsi" type="number" min="0" max="100" value="50">
+<p id="out" aria-live="polite"></p>
+<p class="m">Porsi disepakati sejak awal sebagai persentase laba, bukan angka pasti. Rugi ditanggung pemilik modal jika pengelola tidak lalai (kaidah fikih umum; perlu dicek ahli).</p></section>
+</div>
+<footer><p><b>Label sumber:</b> Al-Qur'an dan Shahih Al-Bukhari paling kuat. Kitab sirah (Ibnu Hisyam, Thabaqat Ibnu Sa'ad) dan sejarah umum bisa berbeda soal tanggal dan rincian. Ayat terkait suatu peristiwa tidak selalu memuat tahun atau nama sahabatnya.</p>
+<p>Draf riset, bukan pengesahan ahli. Cocokkan dengan kitab asli dan minta ustaz atau ahli sirah memeriksa sebelum dipakai dalam game.</p></footer>
+<script>
+const P=(lon,lat)=>[(lon-25)*20,(36-lat)*20];
+const C={mk:["Makkah",39.83,21.42],md:["Madinah",39.61,24.47],ax:["Aksum",38.72,14.13],ts:["Gua Tsur",39.85,21.0],bd:["Badr",38.79,23.73],ud:["Uhud",39.62,24.8],hd:["Hudaibiyah",39.45,21.45],ym:["Yamamah",46.9,24.1],yk:["Yarmuk",35.95,32.8],bq:["Baitul Maqdis",35.23,31.78],ds:["Damaskus",36.3,33.5],kf:["Kufah",44.4,32.03],bs:["Basrah",47.8,30.4]};
+const B=n=>[`Bukhari ${n}`,`https://sunnah.com/bukhari:${n}`], Q=(s,a)=>[`QS ${s}:${a}`,`https://quran.com/${s}/${a}`], S=t=>[t];
+const NC=" (nomor belum saya cek ulang)";
+const E=[
+["±610 M","Generasi pertama beriman","Setelah wahyu pertama, Khadijah menenangkan Nabi SAW. Abu Bakar, Ali, dan Zaid bin Haritsah termasuk yang paling awal beriman.",["mk"],[],[B(3),S("Sirah Ibnu Hisyam")],"Bukhari 3 memuat kisah wahyu pertama dan Khadijah. Urutan orang pertama masuk Islam berasal dari kitab sirah.","Wahyu pertama turun di Gua Hira.",1,9],
+["±613–615 M","Keteguhan Bilal","Bilal bin Rabah disiksa karena tauhidnya, lalu dimerdekakan oleh Abu Bakar.",["mk"],[],[B(3754),S("Sirah Ibnu Hisyam")],"Bukhari 3754 menegaskan Abu Bakar memerdekakan Bilal. Rincian siksaan dari sirah. Tahun perkiraan.","Bilal dimerdekakan oleh Abu Bakar.",1,9],
+["±615 M","Hijrah ke Habasyah","Sebagian sahabat menyeberang Laut Merah mencari perlindungan. Ja'far bin Abi Thalib dikenal sebagai juru bicara mereka.",["mk","ax"],[[["mk"],[39.5,20.7],[39.2,16],["ax"]]],[B(3876),S("Sirah Ibnu Hisyam")],"Gelombang pertama sekitar 615 M, berikutnya sekitar 616 M. Garis rute hanya ilustrasi.","Habasyah berada di seberang Laut Merah.",1,1],
+["±621 M","Mush'ab di Yatsrib","Mush'ab bin Umair diutus mengajarkan Islam. Dakwahnya yang santun membuka hati banyak penduduk.",["mk","md"],[[["mk"],[39.2,23],["md"]]],[["NU Online","https://nu.or.id/sirah-nabawiyah/mush-ab-bin-umair-tokoh-di-balik-keislaman-penduduk-kota-madinah-ChGWE"],S("Sirah Ibnu Hisyam")],"Diutus setelah Baiat Aqabah pertama.","Mush'ab diutus ke Habasyah untuk berdakwah kepada penduduk Yatsrib.",0,2],
+["622 M / 1 H","Hijrah ke Madinah","Nabi SAW dan Abu Bakar berlindung tiga malam di Gua Tsur, lalu menempuh jalan ke Madinah.",["mk","ts","md"],[[["mk"],["ts"],[39.2,21.6],[39,23.2],["md"]]],[B(3905),Q(9,40)],"Gua Tsur berada di selatan Makkah, berlawanan dengan arah Madinah.","Mereka tinggal di Gua Tsur selama tiga malam.",1,2.2],
+["624 M / 2 H","Badr","Kaum muslimin yang jumlahnya jauh lebih sedikit memperoleh pertolongan dan kemenangan.",["md","bd"],[[["md"],["bd"]]],[Q(3,123),S("Sirah Ibnu Hisyam")],"","Kaum muslimin di Badr lebih banyak daripada lawannya.",0,3.5],
+["625 M / 3 H","Uhud","Sebagian pemanah meninggalkan posisi yang diperintahkan, lalu keadaan berbalik. Pelajarannya: disiplin.",["md","ud"],[[["md"],["ud"]]],[B(4043),Q(3,152)],"Titik Uhud digeser sedikit agar terbaca.","Para pemanah diperintahkan tetap di posisinya.",1,25],
+["627 M / 5 H","Khandaq","Madinah dilindungi parit. Kitab sirah menyebut Salman Al-Farisi sebagai pengusulnya.",["md"],[[[39.45,24.55],[39.55,24.65],[39.7,24.63],[39.8,24.52]]],[B(4098),Q(33,9),S("Sirah Ibnu Hisyam")],"Bukhari 4098 menyebut penggalian parit, bukan usul Salman. Usul itu masyhur di sirah. Sebagian ulama menilai sanadnya tidak sahih. Ada pula pendapat peristiwa ini tahun 4 H.","Usul Salman tentang parit disebut dalam Bukhari 4098.",0,30],
+["628 M / 6 H","Hudaibiyah","Para sahabat berbaiat di bawah pohon. Perjanjian damai kemudian membuka jalan dakwah yang luas.",["md","hd"],[[["md"],[39.1,23],["hd"]]],[Q(48,18),[`Bukhari 2731${NC}`,"https://sunnah.com/bukhari:2731"]],"","Hudaibiyah menghasilkan perjanjian damai.",1,3],
+["630 M / 8 H","Fathu Makkah","Makkah dibuka, pengampunan diberikan, dan Bilal mengumandangkan azan di Ka'bah.",["md","mk"],[[["md"],[39.3,23],["mk"]]],[[`Bukhari 4289${NC}`,"https://sunnah.com/bukhari:4289"],S("Sirah Ibnu Hisyam")],"Kisah azan di atas Ka'bah bersumber dari sirah.","Fathu Makkah terjadi sebelum hijrah.",0,3],
+["632 M / 11 H","Abu Bakar menjadi khalifah","Saat Nabi SAW wafat, Abu Bakar menguatkan umat dan mengingatkan bahwa Allah Maha Hidup. Ia lalu dibaiat.",["md"],[],[[`Bukhari 3667${NC}`,"https://sunnah.com/bukhari:3667"],Q(3,144)],"","Abu Bakar adalah khalifah pertama.",1,5],
+["±633 M / 11–12 H","Yamamah dan pengumpulan Al-Qur'an","Banyak penghafal gugur di Yamamah. Atas usul Umar, Abu Bakar menugaskan Zaid bin Tsabit mengumpulkan Al-Qur'an.",["md","ym"],[[["md"],[43,24.6],["ym"]]],[B(4986)],"","Zaid bin Tsabit hanya mengandalkan hafalannya sendiri.",0,1.6],
+["636–637 M","Yarmuk dan Baitul Maqdis","Wilayah Syam berubah kepemimpinan. Umar datang ke Baitul Maqdis untuk menerima penyerahan kota.",["md","yk","bq"],[[["md"],[37.5,28],["bq"]]],[["World History Encyclopedia","https://worldhistory.org/timeline/Rashidun_Caliphate"],S("Tarikh Ath-Thabari")],"Yarmuk umumnya diberi tanggal Agustus 636. Tahun penyerahan Baitul Maqdis berbeda antar sumber (637 atau 638).","Semua sumber sepakat soal tahun penyerahan Baitul Maqdis.",0,1.5],
+["±650 M","Mushaf Utsman","Utsman menugaskan tim yang mencakup Zaid bin Tsabit menyalin mushaf, lalu mengirimnya ke berbagai wilayah.",["md","mk","ds","kf","bs"],[[["md"],["mk"]],[["md"],["ds"]],[["md"],["kf"]],[["md"],["bs"]]],[B(4987)],"Daftar kota tujuan bervariasi dalam riwayat. Kota di peta hanya contoh.","Salinan mushaf dikirim ke berbagai wilayah.",1,1.1]];
+const X=[
+["Sebelum dan awal Islam","Kafilah dagang Quraisy","Quraisy berdagang dalam perjalanan musim dingin dan musim panas, yang dikenal menuju Yaman dan Syam.",["mk","sn","ds"],[[["mk"],["sn"]],[["mk"],["ds"]]],[Q(106,2)],"Ayat menyebut dua perjalanan. Tujuan Yaman dan Syam berasal dari tafsir.","Surah Quraisy menyebut perjalanan musim dingin dan panas.",1,1],
+["Masa Nabi SAW","Koin Romawi dan Persia","Dinar emas yang beredar berasal dari Bizantium, sedangkan dirham perak dari Persia Sasaniyah.",["bz","md","ct"],[[["bz"],["md"]],[["ct"],["md"]]],[["American Numismatic Society","https://numismatics.org/exhibits/medieval-byzantine-and-islamic-empires/"],["The Met","https://metmuseum.org/toah/works-of-art/99.35.2386"]],"Titik Syam dan Persia mewakili wilayah asal, bukan lokasi pencetakan.","Para sahabat di masa Nabi memakai dinar cetakan khalifah.",0,1],
+["Masa Nabi SAW","Standar timbangan","Timbangan mengikuti penduduk Makkah, takaran mengikuti penduduk Madinah.",["mk","md"],[],[["Abu Dawud 3340","https://sunnah.com/abudawud:3340"]],"Dinilai sahih oleh Al-Albani. Ada ulama yang menilainya lemah.","Standar takaran mengikuti Madinah.",1,3],
+["622 M dan sesudahnya","Abdurrahman bin Auf ke pasar","Ia menolak menerima separuh harta saudaranya, minta ditunjukkan pasar, lalu berdagang.",["md"],[],[B(2048)],"","Abdurrahman bin Auf memilih berdagang sendiri.",1,6],
+["Masa Nabi SAW","Untung 'Urwah dari satu dinar","'Urwah diberi satu dinar untuk membeli kambing. Ia mendapat dua ekor, menjual satu seharga satu dinar, lalu membawa seekor kambing dan satu dinar.",["md"],[],[[`Bukhari 3642${NC}`,"https://sunnah.com/bukhari:3642"]],"Contoh untung yang direstui. Bukan izin untuk menipu atau memeras pembeli.","Setiap untung yang besar pasti riba.",0,6],
+["Masa Nabi SAW","Kurma Bilal dan riba","Bilal menukar dua takar kurma biasa dengan satu takar kurma bagus. Nabi SAW melarangnya: jual dulu, lalu beli dengan uang hasilnya.",["md"],[],[B(2312),["Muslim 1594","https://sunnah.com/muslim:1594a"]],"Emas, perak, gandum, jelai, kurma, dan garam punya aturan tukar khusus (Muslim 1587).","Menukar 2 takar kurma dengan 1 takar kurma boleh asal kontan.",0,6],
+["Masa Umar","Qirad: bagi hasil","Dua putra Umar membawa dana dari Basrah, berdagang, lalu untung. Umar menjadikannya qirad: modal kembali dan laba dibagi dua.",["bs","md"],[[["bs"],["md"]]],[["Muwatta Malik, Kitab Qirad","https://sunnah.com/malik/32"]],"","Dalam kisah ini Umar mengambil modal dan separuh laba.",1,1.5],
+["696–697 M / 77 H","Dinar dan dirham bertuliskan Arab","Khalifah Abdul Malik mereformasi mata uang: desain Bizantium dan Persia diganti tulisan Arab.",["ds"],[],[["Museums Victoria","https://collections.museumsvictoria.com.au/items/77541"],["The Met","https://metmuseum.org/toah/works-of-art/99.35.2386"]],"Ini sesudah masa Khulafaur Rasyidin. Berat baku dinar sekitar 4,25 gram.","Reformasi koin ini terjadi di masa Abu Bakar.",0,2]];
+const K=[
+["±628 M","Surat lewat utusan","Surat Nabi SAW kepada Heraklius dibawa Dihyah melalui penguasa Busra.",["md","bu","bq"],[[["md"],["bu"],["bq"]]],[B(7)],"Tahun perkiraan. Rute di peta hanya ilustrasi.","Surat kepada Heraklius diantar oleh seekor merpati.",0,1],
+["Masa Nabi SAW","Cincin stempel","Karena para penguasa hanya membaca surat yang berstempel, Nabi SAW membuat cincin stempel.",["md"],[],[B(65)],"Stempel membantu penerima mengenali keaslian surat. Cocok untuk soal asli atau palsu.","Cincin itu dipakai untuk menyegel surat.",1,6],
+["1 H dan sesudahnya","Azan: pesan lewat suara","Azan memberi tahu masuknya waktu salat. Bilal dikenal sebagai muazin.",["md"],[],[[`Bukhari 604${NC}`,"https://sunnah.com/bukhari:604"]],"Sarana pengumuman yang menjangkau banyak orang sekaligus.","Azan adalah cara memberi tahu waktu salat.",1,6],
+["Akhir abad ke-8 M","Merpati pos (sesudah masa sahabat)","Pos merpati yang terorganisasi disebut mulai ada pada masa Khalifah Abbasiyah Al-Mahdi.",["bg"],[],[["Pigeons of War","https://pigeons-of-war.com/2022/11/25/pigeons-in-the-third-crusade-the-siege-of-acre-1189-1191-a-d/"]],"Sumbernya bacaan populer, perlu dicek ke karya sejarawan.","Pos merpati terorganisasi sudah dipakai para sahabat.",0,3],
+["±1167 M","Jalur merpati Nuruddin","Sultan Nuruddin Zengi membangun layanan merpati rutin antara Baghdad dan Syam.",["bg","ds"],[[["bg"],["ds"]]],[["Wikipedia: Homing pigeon","https://en.wikipedia.org/wiki/Homing_pigeon"]],"Sekitar lima abad setelah masa sahabat.","Nuruddin hidup jauh setelah masa sahabat.",1,1],
+["Catatan","Bagaimana dengan elang?","Saya belum menemukan sumber bahwa elang gurun dipakai sebagai pengirim pesan. Elang dikenal untuk berburu.",["md"],[],[Q(5,4)],"QS 5:4 menyebut hewan pemburu yang dilatih, tidak menyebut elang secara khusus. Di game, elang sebaiknya tidak membawa pesan sebagai fakta sejarah.","Ada bukti kuat elang menjadi kurir pesan para sahabat.",0,3]];
+Object.assign(C,{bu:["Busra",36.48,32.52],bg:["Baghdad",44.4,33.3],sn:["Yaman",44.2,15.35],bz:["Syam (Bizantium)",36,34],ct:["Persia (Sasaniyah)",45,33]});
+Object.assign(C,{kb:["Khaibar",39.29,25.7],mu:["Mu'tah",35.7,31.09],hn:["Hunain",40.15,21.65],tb:["Tabuk",36.57,28.38],ar:["Arafah",39.98,21.35]});
+const after=(t,...n)=>E.splice(E.findIndex(e=>e[1]==t)+1,0,...n);
+after("Mush'ab di Yatsrib",["Sebelum hijrah (tanggal tidak pasti)","Isra Mi'raj","Nabi SAW diperjalankan pada malam hari dari Masjidil Haram ke Masjidil Aqsa, lalu mi'raj. Salat lima waktu diwajibkan.",["mk","bq"],[[["mk"],["bq"]]],[Q(17,1),B(3886),B(3887)],"Garis hanya menandai asal dan tujuan, bukan gambaran perjalanan. Mi'raj tidak divisualkan.","Isra adalah perjalanan malam dari Masjidil Haram ke Masjidil Aqsa.",1,1]);
+after("Hudaibiyah",["628 M / 7 H","Khaibar","Kaum muslimin membuka Khaibar, wilayah berbenteng di utara Madinah.",["md","kb"],[[["md"],["kb"]]],[S("Shahih Al-Bukhari, Kitab Al-Maghazi"),S("Sirah Ibnu Hisyam")],"Tahun Masehi sekitar 628.","Khaibar berada di utara Madinah.",1,3],
+["629 M / 8 H","Mu'tah","Tiga panglima ditunjuk berurutan: Zaid bin Haritsah, Ja'far, lalu Abdullah bin Rawahah. Khalid bin Al-Walid kemudian memimpin pasukan pulang.",["md","mu"],[[["md"],["mu"]]],[[`Bukhari 4261${NC}`,"https://sunnah.com/bukhari:4261"]],"","Panglima pertama di Mu'tah adalah Zaid bin Haritsah.",1,1.5]);
+after("Fathu Makkah",["630 M / 8 H","Hunain","Jumlah yang banyak sempat membanggakan, tetapi tidak menolong. Pertolongan Allah kemudian datang.",["mk","hn"],[[["mk"],["hn"]]],[Q(9,25),Q(9,26)],"Titik Hunain perkiraan.","Di Hunain, jumlah yang banyak otomatis menjamin kemenangan.",0,14],
+["630 M / 9 H","Tabuk","Perjalanan jauh di masa sulit. Kisah Ka'b bin Malik mengajarkan kejujuran saat bersalah.",["md","tb"],[[["md"],["tb"]]],[Q(9,117),[`Bukhari 4418${NC}`,"https://sunnah.com/bukhari:4418"]],"","Ka'b bin Malik memilih berkata jujur.",1,2],
+["632 M / 10 H","Haji Wada'","Dalam khutbah, hak sesama ditegaskan dan riba jahiliah dihapus.",["md","ar"],[[["md"],["ar"]]],[["Muslim 1218","https://sunnah.com/muslim:1218a"]],"Terkait dengan tab Ekonomi.","Riba jahiliah dihapus pada Haji Wada'.",1,2]);
+const $=id=>document.getElementById(id),svg=$("map");let m=0,D,i=0,timer,vb=[0,0,540,520],raf;
+const pt=a=>typeof a[0]=="string"?P(C[a[0]][1],C[a[0]][2]):P(a[0],a[1]);
+function zoom(to){cancelAnimationFrame(raf);const from=vb.slice(),t0=performance.now(),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+(function f(t){const k=still?1:Math.min(1,Math.max(0,(t-t0)/900)),e=k*k*(3-2*k);vb=from.map((v,j)=>v+(to[j]-v)*e);svg.setAttribute("viewBox",vb.join(" "));if(k<1)raf=requestAnimationFrame(f)})(t0)}
+function show(n){i=(n+D.length)%D.length;const[y,title,text,pl,rt,src,note,q,ans,z]=D[i];
+const c=pl.map(k=>pt([k])),xs=c.map(p=>p[0]),ys=c.map(p=>p[1]);
+let w=Math.max(540/z,pl.length>1?Math.max(Math.max(...xs)-Math.min(...xs),(Math.max(...ys)-Math.min(...ys))*540/520)*1.5:0);w=Math.min(w,540);
+const h=w*520/540,cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2,u=w/540;
+zoom([Math.max(0,Math.min(540-w,cx-w/2)),Math.max(0,Math.min(520-h,cy-h/2)),w,h]);
+$("labels").style.fontSize=11*u+"px";
+let o=rt.map(r=>`<path class="route" pathLength="1" style="stroke-width:${3.5*u}px" d="M${r.map(a=>pt(a).join(" ")).join("L")}"/>`).join("");
+pl.forEach((k,j)=>{const[x,yy]=c[j],left=k=="hd"||k=="bd"||k=="bq";o+=`<circle class="pulse" cx="${x}" cy="${yy}" r="${9*u}"/><circle cx="${x}" cy="${yy}" r="${4.5*u}" fill="var(--ac)"/><text x="${x+(left?-8:8)*u}" y="${yy+(k=="ts"?14:4)*u}" text-anchor="${left?"end":"start"}" style="font-size:${14*u}px;font-weight:700;stroke-width:${3*u}px">${C[k][0]}</text>`});
+$("layer").innerHTML=o;
+$("tahun").textContent=`Momen ${i+1}/${D.length} · ${y}`;$("judul").textContent=title;$("isi").textContent=text;$("catatan").textContent=note;
+$("sumber").innerHTML=src.map(s=>s[1]?`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`:s[0]).join(" · ");
+$("soal").textContent=q;$("hasil").textContent="";
+[...$("chips").children].forEach((b,j)=>b.setAttribute("aria-current",j==i));
+const a=$("chips").children[i];$("chips").scrollTo({left:a.offsetLeft-$("chips").offsetLeft-60,behavior:"smooth"})}
+function stop(){clearInterval(timer);timer=0;$("play").textContent="▶ Putar"}
+function build(){$("chips").innerHTML="";D.forEach((e,j)=>{const b=document.createElement("button");b.textContent=`${m?e[1]:e[0].split(" M")[0]+" · "+e[1]}`;b.onclick=()=>{stop();show(j)};$("chips").append(b)})}
+function setMode(k){stop();m=k;D=[E,X,K][k];$("eko").hidden=k!=1;document.querySelectorAll("#mode button").forEach((b,j)=>b.setAttribute("aria-pressed",j==k));build()}
+document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>{setMode(+b.dataset.m);show(0)});
+function hitung(){const M=+$("modal").value,A=+$("akhir").value,p=Math.min(100,Math.max(0,+$("porsi").value)),L=A-M,f=v=>+v.toFixed(2);$("out").textContent=L>=0?`Laba ${f(L)} dinar. Pengelola ${f(L*p/100)}, pemilik modal ${f(M+L-L*p/100)} (modal + laba).`:`Rugi ${f(-L)} dinar. Pemilik modal menerima ${f(A)}, pengelola tidak mendapat upah dari laba.`}
+["modal","akhir","porsi"].forEach(k=>$(k).oninput=hitung);hitung();
+$("prev").onclick=()=>{stop();show(i-1)};$("next").onclick=()=>{stop();show(i+1)};
+$("play").onclick=()=>{if(timer)return stop();$("play").textContent="⏸ Jeda";show(i+1);timer=setInterval(()=>{show(i+1);if(i==D.length-1)stop()},6000)};
+document.querySelectorAll("#quiz button").forEach(b=>b.onclick=()=>{stop();const ok=+b.dataset.a==D[i][8];$("hasil").textContent=ok?"Tepat. Cocokkan dengan sumbernya.":"Belum tepat. Baca lagi cerita dan catatannya."});
+
+const G=[ // judul, label, x, y, teka-teki, pilihan (pertama = benar), clue, suasana, suara
+["Isra Mi'raj","Isra Mi'raj",180,48,"Ibadah apa yang diwajibkan pada peristiwa ini?",["Salat lima waktu","Puasa Ramadan","Haji"],"Buka Bukhari 3887.","Gerbang cahaya, langit malam, cukup titik cahaya dan ayat tertulis.","angin"],
+["Badr","Badr",54,132,"Apa yang membuat Badr istimewa menurut QS 3:123?",["Pertolongan datang saat kaum muslimin lemah","Jumlah pasukan sangat besar","Terjadi di dalam kota"],"Baca QS 3:123.","Lembah dengan sumur dan panji polos.","angin"],
+["Uhud","Uhud",138,132,"Apa pelajaran dari regu pemanah?",["Taat pada tugas sampai ada perintah","Segera mengejar harta","Bergerak sendiri"],"Bukhari 4043.","Bukit, pos pemanah, penanda regu.","angin"],
+["Khandaq","Khandaq",222,132,"Bagaimana Madinah dilindungi?",["Dengan parit","Dengan sungai","Dengan tembok batu tinggi"],"Bukhari 4098.","Teka-teki menggali ruas parit bersama.","angin"],
+["Hudaibiyah","Hudaibiyah",306,132,"Apa hasil pentingnya?",["Perjanjian damai","Pembangunan pasar","Pencetakan koin"],"QS 48:18.","Pohon teduh dan meja naskah perjanjian.","angin"],
+["Khaibar","Khaibar",54,200,"Di mana letak Khaibar dari Madinah?",["Utara","Selatan","Di seberang laut"],"Lihat peta.","Benteng batu dan kebun kurma.","angin"],
+["Mu'tah","Mu'tah",138,200,"Siapa panglima pertama yang ditunjuk?",["Zaid bin Haritsah","Ja'far","Abdullah bin Rawahah"],"Bukhari 4261.","Tiga panji berurutan untuk disusun.","angin"],
+["Fathu Makkah","Fathu Makkah",222,200,"Sikap apa yang menonjol?",["Pengampunan","Balas dendam","Penjarahan"],"Baca Sirah.","Lorong kota dan suara azan asli rekaman berizin.","rebana"],
+["Hunain","Hunain",306,200,"Apa pelajaran QS 9:25?",["Jangan bangga pada jumlah","Jumlah selalu menang","Tidak perlu persiapan"],"Baca QS 9:25.","Lembah sempit berkabut.","angin"],
+["Tabuk","Tabuk",138,268,"Apa sikap Ka'b bin Malik?",["Jujur mengakui","Mencari alasan","Diam saja"],"Bukhari 4418.","Jalur panjang; atur bekal air.","angin"],
+["Haji Wada'","Haji Wada'",222,268,"Apa yang dihapus dalam khutbah?",["Riba jahiliah","Jual beli","Zakat"],"Muslim 1218.","Padang luas Arafah, tenda.","angin"],
+["Abu Bakar menjadi khalifah","Abu Bakar",54,423,"Siapa khalifah pertama?",["Abu Bakar","Umar","Utsman"],"Bukhari 3667.","Aula musyawarah.","buku"],
+["Yamamah dan pengumpulan Al-Qur'an","Yamamah",138,423,"Siapa ditugaskan mengumpulkan Al-Qur'an?",["Zaid bin Tsabit","Bilal","Salman"],"Bukhari 4986.","Meja arsip; cocokkan lembaran.","buku"],
+["Yarmuk dan Baitul Maqdis","Yarmuk",222,423,"Siapa datang menerima penyerahan Baitul Maqdis?",["Umar","Abu Bakar","Ali"],"Lihat catatan sejarah.","Peta strategi di atas meja.","angin"],
+["Mushaf Utsman","Mushaf",306,423,"Mengapa salinan dikirim ke berbagai wilayah?",["Agar bacaan merujuk mushaf yang sama","Untuk diperjualbelikan","Sebagai hiasan"],"Bukhari 4987.","Skriptorium dan jalur kirim.","buku"],
+["Generasi pertama beriman","Awal Iman",45,511,"Di mana wahyu pertama turun?",["Gua Hira","Gua Tsur","Uhud"],"Bukhari 3.","Ruang gua temaram.","angin"],
+["Keteguhan Bilal","Bilal",135,511,"Siapa yang memerdekakan Bilal?",["Abu Bakar","Utsman","Ali"],"Bukhari 3754.","Kaligrafi “Ahad”, tanpa adegan siksaan.","angin"],
+["Hijrah ke Habasyah","Habasyah",225,511,"Laut apa yang diseberangi?",["Laut Merah","Laut Tengah","Teluk Persia"],"Lihat peta.","Perahu kayu dan ombak.","angin"],
+["Mush'ab di Yatsrib","Mush'ab",315,511,"Bagaimana cara dakwah Mush'ab?",["Santun","Memaksa","Berdagang koin"],"Kitab sirah.","Kebun kurma.","buku"],
+["Hijrah ke Madinah","GERBANG HIJRAH (mulai)",180,612,"Di gua mana mereka berlindung?",["Gua Tsur","Gua Hira","Gua di Uhud"],"QS 9:40 dan Bukhari 3905.","Jalur cahaya Makkah ke Madinah di lantai lobi.","angin"],
+["@1","Pasar Madinah",100,578,"Apa cara benar menukar kurma bagus dengan kurma biasa?",["Jual dulu, lalu beli dengan uangnya","Tukar 2 takar dengan 1","Berutang dengan tambahan"],"Bukhari 2312.","Lapak, lelang, toko NPC, Baitul Mal, masjid.","pasar"],
+["@2","Komunikasi",270,578,"Apa yang dipakai pada surat untuk penguasa?",["Cincin stempel","Merpati","Elang"],"Bukhari 65.","Meja surat dan stempel.","buku"]];
+G[0][7]="Gerbang cahaya dan langit malam; hanya titik cahaya dan ayat tertulis, tanpa gambaran tokoh atau langit ketujuh.";
+G[7][7]="Lorong kota Makkah yang tenang; panji polos.";
+let got=new Set(),cur=19,v=0,ac,loop;
+function tone(f,t,d,type,g){const o=ac.createOscillator(),a=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+d)}
+function noise(t,d,f,g,q){const n=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),x=n.getChannelData(0);for(let j=0;j<x.length;j++)x[j]=(Math.random()*2-1)*Math.sin(Math.PI*j/x.length);const src=ac.createBufferSource(),fl=ac.createBiquadFilter(),a=ac.createGain();src.buffer=n;fl.type="bandpass";fl.frequency.value=f;fl.Q.value=q;a.gain.value=g;src.connect(fl).connect(a).connect(ac.destination);src.start(t)}
+function play(k){try{ac=ac||new AudioContext();ac.resume();const t=ac.currentTime;
+if(k=="angin")noise(t,3,420,.5,1.2);
+if(k=="pasar")for(let j=0;j<22;j++)noise(t+Math.random()*2.4,.18,300+Math.random()*900,.35,6);
+if(k=="buku")for(let j=0;j<3;j++)noise(t+j*.35,.22,3200,.35,.8);
+if(k=="rebana")[0,.3,.45,.6,.9,1.2,1.35,1.5].forEach((d,j)=>j%3?noise(t+d,.12,1800,.6,1):tone(110,t+d,.25,"sine",.6));
+if(k=="gerbang"){tone(220,t,.7,"triangle",.2);noise(t,.8,1400,.3,2)}
+if(k=="benar")[523,659,784].forEach((f,j)=>tone(f,t+j*.12,.4,"sine",.2));
+if(k=="salah")tone(160,t,.3,"triangle",.2)}catch(e){}}
+["angin","pasar","buku","rebana","gerbang","benar"].forEach(k=>{const b=document.createElement("button");b.textContent="🔊 "+k;b.onclick=()=>play(k);$("snd").append(b)});
+function drawPlan(){const zone=(y,h,t)=>`<rect class="z" x="6" y="${y}" width="348" height="${h}" rx="12"/><text class="h" x="180" y="${y+14}">${t}</text>`;
+let o=zone(4,82,"GERBANG ISRA MI'RAJ")+zone(92,218,"SAYAP MADINAH 2–10 H")+zone(316,56,"")+`<text class="h" x="180" y="340">📚 PERPUSTAKAAN PERADABAN ISLAM</text><text x="180" y="358">Buku Ilmu · Peta meja · Rak sumber</text>`+zone(378,84,"SAYAP KHULAFAUR RASYIDIN")+zone(466,80,"RUANG PROLOG (sebelum hijrah)")+zone(550,98,"LOBI");
+G.forEach((g,j)=>{const[,n,x,y]=g,w=j>=20?44:19,hh=j>=20?0:1;o+=`<g class="g${j==cur?" sel":""}${got.has(j)?" ok":""}" data-j="${j}" tabindex="0" role="button" aria-label="${n}">`+(j>=20?`<path d="M${x-48} ${y-14}h96v28h-96z"/><text x="${x}" y="${y+4}">${n}</text>`:`<path d="M${x-19} ${y+18}v-22a19 19 0 0 1 38 0v22z"/><text x="${x}" y="${y+8}">${got.has(j)?"🔑":"✦"}</text><text x="${x}" y="${y+31}">${n}</text>`)+`</g>`});
+$("plan").innerHTML=o;$("keys").textContent=`🔑 ${got.size}/${G.length}`;
+document.querySelectorAll("#plan .g").forEach(el=>{el.onclick=()=>pick(+el.dataset.j,true);el.onkeydown=e=>{if(e.key=="Enter")pick(+el.dataset.j,true)}})}
+function pick(j,user){cur=j;const[t,n,,,q,op,clue,look,snd]=G[j];drawPlan();if(user){play("gerbang");setTimeout(()=>play(snd),500)}
+const order=op.map((o,k)=>[o,k]).sort((a,b)=>((a[1]+j)%3)-((b[1]+j)%3));
+$("pc").innerHTML=`<h2>${n}</h2><p class="m">${look}<br>Suara: ${snd}</p><p><b>Teka-teki:</b> ${q}</p><p class="m">Clue: ${clue}</p><div id="opts">${order.map(([o,k])=>`<button data-k="${k}">${o}</button>`).join("")}</div><p id="res"></p><button id="go">Buka peta dan sumber →</button>`;
+document.querySelectorAll("#opts button").forEach(b=>b.onclick=()=>{const ok=b.dataset.k=="0";play(ok?"benar":"salah");if(ok){got.add(j);drawPlan()}$("res").textContent=ok?"Benar. Kunci Ilmu didapat.":"Belum tepat. Cari lagi clue-nya."});
+$("go").onclick=()=>{const m2=t[0]=="@"?+t[1]:0;setView(1);setMode(m2);show(m2?0:E.findIndex(e=>e[1]==t));scrollTo(0,0)}}
+function setView(k){v=k;stop();$("mus").hidden=!!k;$("tl").hidden=!k;document.querySelectorAll("#view button").forEach((b,j)=>b.setAttribute("aria-pressed",j==k))}
+document.querySelectorAll("#view button").forEach(b=>b.onclick=()=>{setView(+b.dataset.v);if(v)show(i)});
+window.claude?.hot?.snapshot(()=>({i,m,v,cur,got:[...got]}));
+const start=d=>{got=new Set(d?.got||[]);setMode(d?.m||0);show(d?.i||0);pick(d?.cur??19);setView(d?.v||0)};window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+</script></main></body></html>
